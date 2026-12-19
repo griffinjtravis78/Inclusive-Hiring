@@ -12,16 +12,9 @@ Everything here fits Firebase's free Spark plan (Hosting, Authentication, Firest
 4. **Project settings → General → Your apps → Web (</>)**. Register an app named `Inclusive Hiring Platform`. Keep the config it shows.
 
 ## 2. Connect GitHub
+The web app config (apiKey, authDomain, projectId, appId) is committed in `.env.production`. These values are public by design; Firestore rules protect the data. If you register a new web app, update that file.
+
 In this repository: **Settings → Secrets and variables → Actions.**
-
-Variables tab (these values are public by design, Firestore rules protect the data):
-
-| Variable | Value from the web app config |
-|---|---|
-| `VITE_FIREBASE_API_KEY` | apiKey |
-| `VITE_FIREBASE_AUTH_DOMAIN` | authDomain |
-| `VITE_FIREBASE_PROJECT_ID` | projectId |
-| `VITE_FIREBASE_APP_ID` | appId |
 
 Secrets tab:
 1. In Firebase: **Project settings → Service accounts → Generate new private key.** A JSON file downloads.
