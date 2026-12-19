@@ -1,4 +1,4 @@
-name: Set Griffin admin
+name: Set platform admin
 on:
   workflow_dispatch:
     inputs:

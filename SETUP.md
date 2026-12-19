@@ -4,7 +4,8 @@ One-time setup, about 20 minutes. After this, every push to `main` tests the cod
 Everything here fits Firebase's free Spark plan (Hosting, Authentication, Firestore). No Cloud Functions are used.
 
 ## 1. Create the Firebase project
-1. Go to console.firebase.google.com and choose **Add project**. Suggested name: `griffin-inclusive-hiring`.
+1. Go to console.firebase.google.com and choose **Add project**. Suggested name: `sgv-inclusive-hiring`. Create it under the Simmons & Griffin Ventures Google account.
+   Use a **new** project, not the OCM Workflow project: deploying this platform replaces the project's Firestore security rules, which would break OCM Workflow.
 2. **Build → Authentication → Get started → Email/Password → Enable.**
    Under **Settings → Authorized domains**, add any custom domain you use later.
 3. **Build → Firestore Database → Create database.** Production mode, location `nam5 (United States)` or `us-central1`.
@@ -30,11 +31,11 @@ Secrets tab:
 ## 3. First deploy
 **Actions → Test and deploy → Run workflow.** When it finishes, the site is at `https://<projectId>.web.app`.
 
-## 4. Make yourself the Griffin admin
+## 4. Make yourself the platform admin
 1. Open the site, choose **Create an account** with your email, and click the verification link.
-2. **Actions → Set Griffin admin → Run workflow**, enter that email, choose `grant`.
-3. Sign out and back in. A **Griffin admin** tab appears.
-4. In Griffin admin: **Load the starting rule tables**, then add pilot emails. Only verified emails on the pilot list can use the platform.
+2. **Actions → Set platform admin → Run workflow**, enter that email, choose `grant`.
+3. Sign out and back in. A **Platform admin** tab appears.
+4. In Platform admin: **Load the starting rule tables**, then add pilot emails. Only verified emails on the pilot list can use the platform.
 
 ## Running it on your computer
 `npm install`, then `npm run dev`. Without a `.env.local` file holding the four `VITE_FIREBASE_*` values, it runs in demo mode with data kept in the browser only.

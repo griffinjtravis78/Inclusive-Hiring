@@ -53,7 +53,7 @@ export function Admin() {
   async function addCohort(e) { e.preventDefault(); await db.add('cohorts', { ...cohort, orgIds: [] }); setCohort({ name: '', sponsor: '' }); cohorts.reload(); }
   async function toggle(c, orgId) { const ids = new Set(c.orgIds || []); ids.has(orgId) ? ids.delete(orgId) : ids.add(orgId); await db.update(`cohorts/${c.id}`, { orgIds: [...ids] }); cohorts.reload(); }
   return <>
-    <h1>Griffin admin</h1>
+    <h1>Platform admin</h1>
     <section className="card"><h2>Pilot list</h2>
       <form onSubmit={addPilot} className="row"><div style={{ flex: 1 }}><Field label="Add an email to the pilot" type="email" value={email} onChange={setEmail} required /></div><button>Add</button></form>
       <ul>{pilot.items.map((p) => <li key={p.id}>{p.id} <button className="ghost small" onClick={async () => { await db.remove(`pilot/${p.id}`); pilot.reload(); }}>Remove</button></li>)}</ul>

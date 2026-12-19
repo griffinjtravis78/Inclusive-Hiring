@@ -18,8 +18,8 @@ export function SignIn() {
   }
   return <div className="card" style={{ maxWidth: 460, margin: '24px auto' }}>
     <h1>{mode === 'up' ? 'Create your account' : mode === 'reset' ? 'Reset your password' : 'Sign in'}</h1>
-    <p className="lead">The platform is in an invitation-only pilot. Use the email Griffin Consulting invited.</p>
-    {DEMO && <p className="hint">Demo mode: any email and password work. Use an @griffinconsult.solutions email to see the admin view.</p>}
+    <p className="lead">The platform is in an invitation-only pilot. Use the email Simmons &amp; Griffin Ventures invited.</p>
+    {DEMO && <p className="hint">Demo mode: any email and password work. Use an @griffinconsult.solutions email to see the platform admin view.</p>}
     <form onSubmit={go}>
       <Field label="Email" type="email" value={email} onChange={setEmail} required autoComplete="email" />
       {mode !== 'reset' && <Field label="Password" type="password" value={pw} onChange={setPw} required autoComplete={mode === 'up' ? 'new-password' : 'current-password'} hint={mode === 'up' ? 'At least 10 characters.' : undefined} />}
@@ -38,7 +38,7 @@ export function NoAccess({ email, verify }) {
   return <div className="card" style={{ maxWidth: 560, margin: '24px auto' }}>
     <h1>{verify ? 'Verify your email' : 'Pilot access only'}</h1>
     {verify ? <p>We sent a verification link to {email}. Open it, then sign in again.</p>
-      : <p>{email} is not on the pilot list yet. To join the pilot, contact Griffin Consulting through griffinconsult.solutions.</p>}
+      : <p>{email} is not on the pilot list yet. To join the pilot, contact Simmons &amp; Griffin Ventures.</p>}
     <button className="ghost" onClick={() => auth.signOut()}>Sign out</button>
   </div>;
 }

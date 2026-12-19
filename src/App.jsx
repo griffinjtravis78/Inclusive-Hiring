@@ -62,13 +62,13 @@ export default function App() {
   const shell = (content, nav = null) => <>
     <a className="skip" href="#content">Skip to main content</a>
     <header className="top">
-      <div className="brand">INCLUSIVE HIRING PLATFORM<small>GRIFFIN CONSULTING · PILOT</small></div>
+      <div className="brand">INCLUSIVE HIRING PLATFORM<small>SIMMONS &amp; GRIFFIN VENTURES · PILOT</small></div>
       {user && <div className="row"><span className="hint">{user.email}</span><button className="ghost small" onClick={() => auth.signOut()}>Sign out</button></div>}
     </header>
     {nav}
     {DEMO && <p className="notice" style={{ margin: '12px 24px 0' }}><strong>Demo mode:</strong> no Firebase project is connected, so data stays in this browser only. Do not enter real business data.</p>}
     <main id="content" tabIndex={-1}>{content}</main>
-    <footer className="foot">Educational tools from Griffin Consulting. Not legal, tax or accounting advice. Consult your own attorney and CPA. Do not enter medical or disability information.</footer>
+    <footer className="foot">Inclusive Hiring Platform by Simmons &amp; Griffin Ventures. Training by Griffin Consulting through Griffin Academy. Educational tools, not legal, tax or accounting advice. Consult your own attorney and CPA. Do not enter medical or disability information.</footer>
   </>;
 
   if (state.phase === 'signin') return shell(<SignIn />);
@@ -77,7 +77,7 @@ export default function App() {
   if (state.phase === 'error') return shell(<p className="bad" role="alert">Something went wrong: {state.message}</p>);
   if (state.phase === 'setup') return shell(<OrgSetup user={user} onDone={resolve} />);
 
-  const pages = state.isAdmin ? [...PAGES, ['admin', 'Griffin admin', Admin]] : PAGES;
+  const pages = state.isAdmin ? [...PAGES, ['admin', 'Platform admin', Admin]] : PAGES;
   const found = pages.find(([k]) => k === page) || pages[0];
   const Page = found[2];
   const canEdit = ['owner', 'manager'].includes(state.member?.role);
