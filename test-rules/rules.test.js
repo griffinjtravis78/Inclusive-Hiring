@@ -10,7 +10,7 @@ const other = { uid: 'other1', email: 'other@biz.com', email_verified: true };
 const mgr = { uid: 'mgr1', email: 'mgr@biz.com', email_verified: true };
 const stranger = { uid: 'x1', email: 'x@nowhere.com', email_verified: true };
 const admin = { uid: 'adm', email: 'travis@griffinconsult.solutions', email_verified: true, griffinAdmin: true };
-const as = (u) => env.authenticatedContext(u.uid, u).firestore();
+const as = ({ uid, ...claims }) => env.authenticatedContext(uid, claims).firestore();
 
 beforeAll(async () => {
   env = await initializeTestEnvironment({ projectId: 'ihb-rules-test', firestore: { rules: readFileSync('firestore.rules', 'utf8') } });

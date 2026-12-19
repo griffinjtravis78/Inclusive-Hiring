@@ -4,8 +4,8 @@ One-time setup, about 20 minutes. After this, every push to `main` tests the cod
 Everything here fits Firebase's free Spark plan (Hosting, Authentication, Firestore). No Cloud Functions are used.
 
 ## 1. Create the Firebase project
-1. Go to console.firebase.google.com and choose **Add project**. Suggested name: `sgv-inclusive-hiring`. Create it under the Simmons & Griffin Ventures Google account.
-   Use a **new** project, not the OCM Workflow project: deploying this platform replaces the project's Firestore security rules, which would break OCM Workflow.
+1. The project is `inclusive-hiring` (console.firebase.google.com/project/inclusive-hiring), owned by Simmons & Griffin Ventures.
+   Keep it separate from the OCM Workflow project: deploying this platform replaces the project's Firestore security rules.
 2. **Build → Authentication → Get started → Email/Password → Enable.**
    Under **Settings → Authorized domains**, add any custom domain you use later.
 3. **Build → Firestore Database → Create database.** Production mode, location `nam5 (United States)` or `us-central1`.
