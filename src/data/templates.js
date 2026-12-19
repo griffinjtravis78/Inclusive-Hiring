@@ -1,0 +1,17 @@
+export const STARTERS = {
+  'Retail and cafe': ['Open and close the register', 'Take orders at the counter', 'Prepare drinks or food at peak', 'Restock shelves or displays', 'Receive and check deliveries', 'Count inventory', 'Price and label items', 'Clean the dining or sales floor', 'Wash dishes or equipment', 'Answer phone orders', 'Process online orders', 'Post on social media', 'Enter invoices', 'Build the weekly schedule', 'Train new staff'],
+  'Warehouse and fulfillment': ['Receive inbound shipments', 'Check items against packing lists', 'Put away stock', 'Pick orders', 'Pack orders', 'Label and stage shipments', 'Count cycle inventory', 'Scan and log shipments', 'Prepare packing materials', 'Operate a forklift or pallet jack', 'Clean and organize aisles', 'Process returns', 'Update the inventory system', 'Load trucks', 'Inspect for damage'],
+  'Office and administration': ['Greet visitors', 'Answer phones', 'Schedule appointments', 'Enter data', 'File and scan documents', 'Process mail', 'Prepare invoices', 'Reconcile accounts', 'Order supplies', 'Update the website', 'Prepare reports', 'Run payroll inputs', 'Manage email inboxes', 'Digitize old records', 'Coordinate meetings'],
+  'Light manufacturing': ['Set up machines', 'Run production equipment', 'Assemble parts', 'Inspect quality', 'Package finished goods', 'Label products', 'Record production counts', 'Clean work cells', 'Stock line-side materials', 'Maintain tools', 'Prepare kits of parts', 'Log scrap and rework', 'Move materials between stations', 'Update work orders', 'Complete safety checks'],
+  'Hospitality': ['Check guests in and out', 'Answer reservations calls', 'Clean guest rooms', 'Launder linens', 'Stock housekeeping carts', 'Set up meeting rooms', 'Prepare breakfast service', 'Wash dishes', 'Maintain grounds', 'Respond to guest requests', 'Inventory amenities', 'Process payments', 'Update online listings', 'Deep clean common areas', 'Fold and sort laundry'],
+};
+export const DEMANDS = ['Physical', 'Sensory', 'Thinking and organizing'];
+export const METHODS = ['Swap', 'Carve', 'Share', 'Modify'];
+export const STATES = { AR: 'Arkansas', KS: 'Kansas', MO: 'Missouri', OK: 'Oklahoma' };
+export const PARTNERS = {
+  AR: [{ name: 'Arkansas Rehabilitation Services, Business Services', contact: '501-296-1665', url: 'https://dws.arkansas.gov/ar-rehabilitation-services/business-services' }, { name: 'Arkansas Workforce Centers', contact: '', url: 'https://www.dws.arkansas.gov/employers' }],
+  KS: [{ name: 'Kansas Rehabilitation Services (DCF)', contact: '', url: 'https://www.dcf.ks.gov/services/RS/Pages/RSEmployers.aspx' }, { name: 'KANSASWORKS', contact: '', url: 'https://www.kansasworks.com' }],
+  MO: [{ name: 'Missouri Vocational Rehabilitation', contact: '573-751-3251 or 877-222-8963', url: 'https://dese.mo.gov/adult-learning-rehabilitation-services/vocational-rehabilitation' }, { name: 'Rehabilitation Services for the Blind', contact: '', url: 'https://dss.mo.gov/fsd/rsb/' }, { name: 'Missouri Job Centers', contact: '', url: 'https://jobs.mo.gov' }],
+  OK: [{ name: 'Oklahoma DRS Business Services Program', contact: '800-845-8476', url: 'https://oklahoma.gov/okdrs/employers/bsp.html' }, { name: 'Oklahoma Works', contact: '', url: 'https://oklahomaworks.gov' }],
+  ALL: [{ name: 'American Job Center finder', contact: '', url: 'https://www.careeronestop.org' }, { name: 'Centers for Independent Living directory', contact: '', url: 'https://www.ilru.org' }, { name: 'Job Accommodation Network', contact: '', url: 'https://askjan.org' }],
+};

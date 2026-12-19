@@ -1,0 +1,70 @@
+rules_version = '2';
+// Inclusive Hiring Platform (internal pilot).
+// - Only verified emails on the pilot list (pilot/{email}) or Griffin admins (custom claim griffinAdmin) get in.
+// - Every business record lives under orgs/{orgId} and is visible only to that org's members.
+// - Audit logs are append-only. Rule tables, pilot list and cohorts are written only by Griffin admins.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function email() { return request.auth.token.email.lower(); }
+    function admin() { return signedIn() && request.auth.token.griffinAdmin == true; }
+    function piloted() { return signedIn() && request.auth.token.email_verified == true && exists(/databases/$(database)/documents/pilot/$(email())); }
+    function allowed() { return admin() || piloted(); }
+    function member(orgId) { return exists(/databases/$(database)/documents/orgs/$(orgId)/members/$(request.auth.uid)); }
+    function role(orgId) { return get(/databases/$(database)/documents/orgs/$(orgId)/members/$(request.auth.uid)).data.role; }
+    function owner(orgId) { return member(orgId) && role(orgId) == 'owner'; }
+    function inOrg(orgId) { return allowed() && (member(orgId) || admin()); }
+
+    match /pilot/{e} {
+      allow read: if signedIn() && (admin() || e == email());
+      allow write: if admin();
+    }
+    match /ruleTables/{id} {
+      allow read: if allowed();
+      allow write: if admin();
+    }
+    match /cohorts/{id} {
+      allow read, write: if admin();
+    }
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || admin());
+      // a user may point their profile at an org they belong to
+      allow create, update: if allowed() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['orgId', 'email', 'updatedAt'])
+        && member(request.resource.data.orgId);
+    }
+    match /invites/{e} {
+      allow read: if signedIn() && (e == email() || admin() || (resource != null && owner(resource.data.orgId)));
+      allow create: if allowed() && owner(request.resource.data.orgId);
+      allow delete: if signedIn() && (e == email() || admin() || owner(resource.data.orgId));
+    }
+    match /orgs/{orgId} {
+      allow read: if inOrg(orgId);
+      // the creator becomes owner in the same batch (see members rule)
+      allow create: if allowed() && request.resource.data.createdBy == request.auth.uid;
+      allow update: if allowed() && (owner(orgId) || admin());
+      allow delete: if admin();
+
+      match /members/{uid} {
+        allow read: if inOrg(orgId);
+        // owner adds people; the org creator adds themselves as owner; an invited person joins with the invited role
+        allow create: if allowed() && (
+          owner(orgId) ||
+          (uid == request.auth.uid && request.resource.data.role == 'owner' && get(/databases/$(database)/documents/orgs/$(orgId)).data.createdBy == request.auth.uid) ||
+          (uid == request.auth.uid && exists(/databases/$(database)/documents/invites/$(email()))
+             && get(/databases/$(database)/documents/invites/$(email())).data.orgId == orgId
+             && request.resource.data.role == get(/databases/$(database)/documents/invites/$(email())).data.role));
+        allow update, delete: if allowed() && (owner(orgId) || admin());
+      }
+      match /auditLog/{id} {
+        allow read: if inOrg(orgId);
+        allow create: if inOrg(orgId) && request.resource.data.actor == request.auth.token.email;
+        allow update, delete: if false;
+      }
+      match /{sub}/{id} {
+        allow read: if inOrg(orgId);
+        allow write: if inOrg(orgId) && role(orgId) in ['owner', 'manager'] && !(sub in ['auditLog', 'members']);
+      }
+    }
+  }
+}

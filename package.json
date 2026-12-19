@@ -1,0 +1,30 @@
+{
+  "name": "ihb-platform",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run test/",
+    "dev": "vite",
+    "build": "vite build",
+    "test:rules": "firebase emulators:exec --only firestore --project ihb-rules-test 'vitest run test-rules/'"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "firebase": "^11.10.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^4.0.1",
+    "@vitejs/plugin-react": "^4.7.0",
+    "axe-core": "^4.14.1",
+    "firebase-admin": "^12.7.0",
+    "firebase-tools": "^13.35.1",
+    "vite": "^5.4.21",
+    "vitest": "^2.1.9"
+  },
+  "type": "module"
+}

@@ -1,0 +1,22 @@
+name: Set Griffin admin
+on:
+  workflow_dispatch:
+    inputs:
+      email: { description: 'Email of an existing platform account', required: true }
+      action: { description: 'grant or revoke', required: true, default: grant, type: choice, options: [grant, revoke] }
+jobs:
+  claim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          EMAIL: ${{ inputs.email }}
+          ACTION: ${{ inputs.action }}
+        run: |
+          printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json" node scripts/set-admin.mjs "$EMAIL" "$ACTION"
+          rm -f "$RUNNER_TEMP/sa.json"
