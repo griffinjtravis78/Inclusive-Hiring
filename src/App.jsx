@@ -6,15 +6,17 @@ import Studio from './pages/Studio.jsx';
 import { Baseline, Roi } from './pages/Numbers.jsx';
 import { Outreach, JobAd, Applicants } from './pages/Hiring.jsx';
 import { CheckIns, ChangePlan } from './pages/Change.jsx';
+import Readiness from './pages/Readiness.jsx';
+import Procedures from './pages/Procedures.jsx';
 import { Team, Admin } from './pages/Admin.jsx';
 
 export const Ctx = createContext(null);
 export const useApp = () => useContext(Ctx);
 
 const PAGES = [
-  ['dashboard', 'Dashboard', Dashboard], ['baseline', 'Baseline', Baseline], ['studio', 'Task Studio', Studio],
+  ['dashboard', 'Dashboard', Dashboard], ['baseline', 'Baseline', Baseline], ['audit', 'Readiness audit', Readiness], ['studio', 'Task Studio', Studio],
   ['roi', 'ROI', Roi], ['outreach', 'Outreach', Outreach], ['jobad', 'Job ad checker', JobAd], ['applicants', 'Applicants', Applicants],
-  ['checkins', 'Check-ins', CheckIns], ['change', 'Change plan', ChangePlan], ['team', 'Team', Team],
+  ['procedures', 'Procedures', Procedures], ['checkins', 'Check-ins', CheckIns], ['change', 'Change plan', ChangePlan], ['team', 'Team', Team],
 ];
 
 function useHash() {
