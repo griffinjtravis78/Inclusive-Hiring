@@ -29,3 +29,13 @@ pre.out{white-space:pre-wrap;background:#0B0B0A;border:1px solid var(--line);bor
 footer.foot{border-top:1px solid var(--line);color:var(--muted);font-size:12px;padding:16px 24px;text-align:center}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+fieldset.point{border:0;border-bottom:1px solid var(--line);padding:12px 0;margin:0}fieldset.point:last-of-type{border-bottom:0}fieldset.point legend{padding:0 0 8px;float:left;width:100%}fieldset.point legend+*{clear:both}
+label.choice{display:inline-flex;align-items:center;gap:6px;font-weight:400;margin-right:16px}label.choice input{width:auto;min-height:0}
+@media print{
+  body{background:#fff!important;color:#000!important}
+  .skip,header.top,nav.main,footer.foot,.notice,.noprint{display:none!important}
+  .card{border:0!important;background:#fff!important;box-shadow:none!important;padding:0!important}
+  pre.out{background:#fff!important;color:#000!important;border:0!important}
+  table,th,td{color:#000!important;border-color:#999!important}
+  body[data-print=packet] main>*:not(.packet){display:none!important}
+}
